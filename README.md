@@ -79,6 +79,19 @@ Le système est 100% local:
 | Scénarios tests enrichis | `demo_test.py` | 🔄 |
 | API REST externe | Non implémentée (V3) | 📋 |
 
+### 3. 🎤 Module Vocal : `SpeechBrain` & `ECAPA-TDNN`
+- **Enregistrement Audio** : L'interface capture la voix avec un *pre-emphasis* pour accentuer les hautes fréquences.
+- **Extraction des Caractéristiques** : Le modèle pré-entraîné `ECAPA-TDNN` traite l'audio pour produire un vecteur d'identité (Voiceprint).
+- **Vérification** : La similarité cosinus (Cosine Similarity) est calculée entre l'enregistrement actuel et la référence de base. Si le score dépasse le seuil, l'accès est autorisé.
+
+### 4. 📂 Module "Coffre-Fort" (Vault) : `BiometricFileVault`
+- **Sécurité AES-256-GCM** : Protection des fichiers sensibles garantissant la confidentialité et l'intégrité de la donnée.
+- **Dérivation de Clé (PBKDF2)** : La clé de chiffrement (32 bytes) est générée dynamiquement à partir des minuties d'empreinte digitale via 200 000 itérations PBKDF2 avec un sel cryptographique aléatoire.
+- **Authentification par Tatouage** : Le déchiffrement échouera si le gabarit (minutiae JSON) a été altéré (vérification de la signature SHA-256 LSB avant l'accès).
+- **Principe Strict** : Sans la bonne empreinte digitale physique (produisant des minuties correspondantes), la clé ne peut pas être reconstituée. Le système est protégé à la fois contre le vol du fichier chiffré et le vol du modèle biométrique.
+
+### 5. 🖥️ Interface Utilisateur : `CustomTkinter`
+
 ### 3.1 Écart avec la proposition de coffre-fort biométrique
 
 La proposition que tu as donnée vise un coffre-fort biométrique sécurisé. Le dépôt actuel couvre déjà l'authentification biométrique, mais pas encore toute la chaîne de sécurité annoncée. Le tableau ci-dessous résume l'écart réel.

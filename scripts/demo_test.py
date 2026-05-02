@@ -60,7 +60,8 @@ def run_demo_test() -> None:
         if user_id is None or fp_ref is None or sound_ref is None:
             raise RuntimeError("Aucune référence complète (empreinte + son) disponible.")
 
-        minutiae = json.loads(fp_ref["minutiae_json"])
+        minutiae_data = json.loads(fp_ref["minutiae_json"])
+        minutiae = minutiae_data.get("minutiae", []) if isinstance(minutiae_data, dict) else minutiae_data
         fp_result = match(minutiae, minutiae, threshold=0.7)
         if not fp_result["is_match"]:
             raise RuntimeError("Échec test matching empreinte sur même référence.")

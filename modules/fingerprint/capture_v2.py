@@ -63,7 +63,7 @@ class FingerprintScannerV2:
         """Thread worker qui lit les donnÃ©es en boucle."""
         while not self._stop_event.is_set():
             try:
-                if self.conn.in_waiting > 0:
+                if self.conn and self.conn.is_open and self.conn.in_waiting > 0:
                     line = self.conn.readline().decode("utf-8", errors="ignore").strip()
                     if line:
                         self._process_line(line)

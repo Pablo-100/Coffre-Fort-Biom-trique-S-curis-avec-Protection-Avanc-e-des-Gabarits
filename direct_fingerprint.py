@@ -63,7 +63,9 @@ class DirectFingerprint:
     def _read_packet(self):
         while True:
             b1 = self.ser.read(1)
-            if not b1 or b1[0] != 0xEF:
+            if not b1:
+                raise TimeoutError("Le capteur n'a pas répondu (timeout).")
+            if b1[0] != 0xEF:
                 continue
             b2 = self.ser.read(1)
             if b2 and b2[0] == 0x01:

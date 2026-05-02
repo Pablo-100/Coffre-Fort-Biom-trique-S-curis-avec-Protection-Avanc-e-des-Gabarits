@@ -348,7 +348,7 @@ class SettingsPanel(tk.Frame):
             if os.name == "nt":
                 os.startfile(str(target))
             else:
-                webbrowser.open(target.as_uri())
+                webbrowser.open(str(target))
         except Exception as exc:
             self.set_status(f"Erreur ouverture dossier: {exc}", level="error")
 

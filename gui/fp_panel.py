@@ -368,20 +368,20 @@ class FingerprintPanel(tk.Frame):
             self.set_status("Impossible d'ajouter l'utilisateur.", level="error")
 
     def _on_scan_v2(self) -> None:
-        """DÃ©clenchÃ© par le bouton Scanner (V2)."""
+        """Déclenché par le bouton Scanner (V2)."""
         if self.is_scanning_v2:
             self.v2_scanner.disconnect()
             self.is_scanning_v2 = False
-            self.set_status("Scanner arretÃ©.", level="info")
+            self.set_status("Scanner arrêté.", level="info")
             return
 
         if not self.v2_scanner.connect():
             self.set_status("Impossible de contacter le Scanner sur COM3.", level="error")
             return
-            
+
         self.is_scanning_v2 = True
-        self.set_status("Ã‰coute du Scanner V2 sur COM3...", level="info")
-        
+        self.set_status("Écoute du Scanner V2 sur COM3...", level="info")
+
         def handle_v2_message(msg):
             if msg.get("type") == "match":
                 matched_id = msg.get("id", -1)
@@ -394,29 +394,36 @@ class FingerprintPanel(tk.Frame):
         self.v2_scanner.start_listening(handle_v2_message)
 
     def _handle_v2_auth(self, matched_id: int) -> None:
-        """Traite une rÃ©ussite d'authentification du scanner hardware."""
-        # Find user name by ID
+        """Traite une réussite d'authentification du scanner hardware."""
         found_name = "Utilisateur inconnu"
         for name, uid in self.user_map.items():
             if uid == matched_id:
                 found_name = name
                 break
-        
-        # Mettre a jour le panel avec le succees
+
+        # Mettre à jour le panel avec le succès via les widgets existants
         self.score_var.set(f"ID hardware: {matched_id}")
-        self.score_progress.update_progress(100)
-        self.auth_info_label.config(
-            text=f"RÃ©ussite: {found_name}\nAccÃ¨s AutorisÃ© (Hardware V2)",
-            fg=SUCCESS
+        self.score_bar.animate_to(1.0, color=SUCCESS, duration_ms=500)
+
+        bg = "#0d2b1a"
+        self.result_zone.configure(bg=bg)
+        self.result_main.configure(
+            text=f"✅ Réussite: {found_name}",
+            bg=bg,
+            fg=SUCCESS,
         )
-        self.set_status(f"IdentifiÃ© (V2) par ESP32: {found_name}", level="success")
-        
-        # Mock de l'image (si possible) juste pour la demo V2 = V1
-        # L'ESP ne donne pas toujours l'image, on met juste un message.
+        self.result_sub.configure(
+            text=f"Accès Autorisé (Hardware V2)",
+            bg=bg,
+            fg=SUCCESS,
+        )
+        self.set_status(f"Identifié (V2) par ESP32: {found_name}", level="success")
+
+        # Afficher un message dans le canvas d'entrée
         if hasattr(self, 'input_canvas'):
             self.input_canvas.delete("all")
             self.input_canvas.create_text(
-                125, 140, text=f"Scan rÃ©ussi\nID: {matched_id}", 
+                140, 140, text=f"Scan réussi\nID: {matched_id}",
                 fill=SUCCESS, justify="center", font=("Segoe UI", 12, "bold")
             )
 
