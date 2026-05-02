@@ -1,0 +1,12 @@
+opencv-python>=4.8.0
+scikit-image>=0.21.0
+numpy>=1.24.0
+scipy>=1.11.0
+pyaudio>=0.2.13
+Pillow>=10.0.0
+speechbrain>=1.0.0
+torch>=2.0.0
+torchaudio>=2.0.0
+huggingface-hub>=0.20.0
+pyserial>=3.5
+pycryptodome>=3.20.0

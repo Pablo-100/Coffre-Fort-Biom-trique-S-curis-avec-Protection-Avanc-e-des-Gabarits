@@ -1,0 +1,25 @@
+{
+  "fingerprint": {
+    "threshold": 0.7,
+    "minutiae_border": 10,
+    "max_distance_px": 20,
+    "max_angle_diff_deg": 15,
+    "v2_scanner": {
+      "port": "COM3",
+      "baudrate": 115200,
+      "auto_detect": true
+    }
+  },
+  "sound": {
+    "sample_rate": 16000,
+    "chunk_size": 1024,
+    "enroll_duration": 5,
+    "verify_duration": 3,
+    "verify_threshold": 0.75,
+    "model_dir": "models/speechbrain_ecapa",
+    "pre_emphasis": 0.97
+  },
+  "db": {
+    "path": "data/biometric.db"
+  }
+}

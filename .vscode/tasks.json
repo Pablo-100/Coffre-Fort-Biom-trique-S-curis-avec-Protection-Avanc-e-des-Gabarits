@@ -1,0 +1,51 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "validate-attack-simulation",
+			"type": "shell",
+			"command": "C:/Users/21626/AppData/Local/Programs/Python/Python311/python.exe",
+			"args": [
+				"scripts/simulate_attack.py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "validate-attack-simulation",
+			"type": "shell",
+			"command": "C:/Users/21626/AppData/Local/Programs/Python/Python311/python.exe",
+			"args": [
+				"scripts/simulate_attack.py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "compile-all-python",
+			"type": "shell",
+			"command": "C:/Users/21626/AppData/Local/Programs/Python/Python311/python.exe",
+			"args": [
+				"-m",
+				"compileall",
+				"."
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "demo-test",
+			"type": "shell",
+			"command": "C:/Users/21626/AppData/Local/Programs/Python/Python311/python.exe",
+			"args": [
+				"scripts/demo_test.py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}
